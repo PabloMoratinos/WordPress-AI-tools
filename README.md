@@ -16,6 +16,12 @@ documento cerrado.
 | [`wp-block-theme-brief`](skills/wp-block-theme-brief) | Un tema de bloques completo: `theme.json`, `templates/`, `parts/`, `patterns/`, `styles/` | [`wp-block-themes`](https://github.com/WordPress/agent-skills/tree/HEAD/skills/wp-block-themes) |
 | [`wp-block-brief`](skills/wp-block-brief) | Un bloque individual del editor: `block.json`, atributos, `supports`, render, Interactivity API | [`wp-block-development`](https://github.com/WordPress/agent-skills/tree/HEAD/skills/wp-block-development) |
 
+Y una skill de optimización de conversión (CRO), para después de construir:
+
+| Skill | Qué hace |
+|---|---|
+| [`auditoria-cro-lift`](skills/auditoria-cro-lift) | Audita una página con el modelo LIFT, prioriza fricciones con PIE y genera variantes con su ficha de experimento, listas para un test A/B |
+
 ## Flujo
 
 ```
@@ -28,7 +34,7 @@ documento cerrado.
 
 ## Diseño común
 
-Las dos skills comparten la misma estructura, deliberadamente:
+Las dos skills de brief comparten la misma estructura, deliberadamente:
 
 1. **Captura express.** Tres preguntas que son el mínimo viable. Nada más.
 2. **Profundidad opcional.** Bloques temáticos que solo se ejecutan si el usuario los pide.
@@ -47,7 +53,7 @@ Las dos skills comparten la misma estructura, deliberadamente:
 ## Instalación
 
 **Claude Code / Cowork (cuenta):** propón la skill desde una sesión y guárdala. Queda disponible
-como `/wp-block-theme-brief` y `/wp-block-brief`.
+como `/wp-block-theme-brief`, `/wp-block-brief` y `/auditoria-cro-lift`.
 
 **Claude Code (local):**
 
@@ -55,6 +61,7 @@ como `/wp-block-theme-brief` y `/wp-block-brief`.
 git clone https://github.com/PabloMoratinos/WordPress-AI-tools.git
 cp -r WordPress-AI-tools/skills/wp-block-theme-brief ~/.claude/skills/
 cp -r WordPress-AI-tools/skills/wp-block-brief       ~/.claude/skills/
+cp -r WordPress-AI-tools/skills/auditoria-cro-lift   ~/.claude/skills/
 ```
 
 **Repo de proyecto:** copia las carpetas que necesites en `.claude/skills/` del repo.
@@ -68,6 +75,9 @@ WordPress-AI-tools/
 ├── LICENSE
 ├── README.md
 └── skills/
+    ├── auditoria-cro-lift/
+    │   ├── SKILL.md
+    │   └── README.md
     ├── wp-block-brief/
     │   ├── SKILL.md
     │   └── README.md
